@@ -1,0 +1,28 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-timeshift"
+kind = "system_service"
+version = "0.1.0"
+format = "bash"
+id = "sigmaos-timeshift"
+license = "GPL-3.0-or-later"
+description = "System restore and snapshot management. Create, list, restore, and delete system snapshots. Inspired by Arch Linux timeshift."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["system_service"]
+depends_on = ["sigmaos-snapshot"]
+
+[maturity]
+status = "Stable"
+test_evidence = "Shell script syntax validated"
+next_milestone = "Btrfs/ZFS snapshot integration"
+
+# ---
