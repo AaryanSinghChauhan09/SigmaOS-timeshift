@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-timeshift — SigmaOS timeshift component inspired by Linux Mint / Omarchy / Arch Linux.
 //!
 //! Ordered execution plan: validated steps executed fail-fast, first error aborts.
