@@ -4,7 +4,6 @@
 //! comprehensive system snapshot management with rollback capabilities, scheduling,
 //! and bootloader integration.
 
-
 extern crate alloc;
 use alloc::collections::BTreeMap;
 use alloc::string::String;
