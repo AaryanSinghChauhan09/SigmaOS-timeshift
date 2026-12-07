@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-timeshift — SigmaOS timeshift component inspired by Linux Mint / SigmaOS / Arch Linux.
 //!
-//! Ordered execution plan: validated steps executed fail-fast, first error aborts.
 //! Principles: single responsibility, fail-fast, defensive programming,
 //! component isolation, stable API, deterministic tests.
 
