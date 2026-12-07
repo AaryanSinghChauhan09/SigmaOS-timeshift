@@ -147,6 +147,7 @@ mod tests {
 /// Backwards-compatible component handle (kept for existing callers/tests).
 #[derive(Debug, Default)]
 pub struct Component {
+    #[allow(dead_code)]
     name: &'static str,
 }
 

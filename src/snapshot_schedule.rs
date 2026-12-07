@@ -77,6 +77,12 @@ pub struct ScheduledSnapshotEngine {
     next_job_id: u64,
 }
 
+impl Default for ScheduledSnapshotEngine {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl ScheduledSnapshotEngine {
     pub fn new() -> Self {
         Self {

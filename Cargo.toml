@@ -9,5 +9,11 @@ description = "SigmaOS timeshift component inspired by Linux Mint / SigmaOS / Ar
 name = "sigmaos_timeshift"
 path = "src/lib.rs"
 
+[dependencies]
+sha2 = "0.10"
+
 [dependencies.sigmaos-runtime-support]
 git = "https://github.com/AaryanSinghChauhan09/SigmaOS-runtime-support"
+
+[dev-dependencies]
+tempfile = "3.27.0"

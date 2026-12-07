@@ -290,7 +290,7 @@ impl SigmaTimeshift {
             .collect();
 
         // Sort by creation time (oldest first)
-        level_snapshots.sort_by(|a, b| a.creation_time.cmp(&b.creation_time));
+        level_snapshots.sort_by_key(|s| s.creation_time);
 
         // Remove excess snapshots
         for snap in level_snapshots.iter().skip(retain_count as usize) {
