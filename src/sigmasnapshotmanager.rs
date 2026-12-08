@@ -90,15 +90,6 @@ impl SigmaSnapshotManager {
         }
     }
 
-    pub fn restore_snapshot(&mut self, id: String) -> Result<(), String> {
-        if let Some(snapshot) = self.get_snapshot_mut(&id) {
-            snapshot.state = SnapshotState::Restoring;
-            Ok(())
-        } else {
-            Err(format!("Snapshot {} not found", id))
-        }
-    }
-
     pub fn delete_snapshot(&mut self, id: String) -> Result<(), String> {
         if let Some(idx) = self.snapshots.iter().position(|s| s.id == id) {
             self.snapshots.remove(idx);
@@ -158,21 +149,6 @@ mod tests {
         manager.complete_snapshot(snapshot.id, 1000).unwrap();
         assert_eq!(manager.get_snapshots()[0].state, SnapshotState::Available);
         assert_eq!(manager.get_snapshots()[0].size_bytes, 1000);
-    }
-
-    #[test]
-    fn test_restore_snapshot() {
-        let mut manager = SigmaSnapshotManager::new();
-        let snapshot = manager.create_snapshot(
-            "test".to_string(),
-            SnapshotType::Filesystem,
-            "/".to_string(),
-        );
-        manager
-            .complete_snapshot(snapshot.id.clone(), 1000)
-            .unwrap();
-        manager.restore_snapshot(snapshot.id).unwrap();
-        assert_eq!(manager.get_snapshots()[0].state, SnapshotState::Restoring);
     }
 
     #[test]

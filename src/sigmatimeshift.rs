@@ -207,17 +207,6 @@ impl SigmaTimeshift {
         }
     }
 
-    /// Restore a snapshot
-    pub fn restore_snapshot(&mut self, snapshot_id: &str) -> bool {
-        if let Some(snap) = self.snapshots.get_mut(snapshot_id) {
-            snap.set_state(SnapshotState::Restoring);
-            snap.set_state(SnapshotState::Completed);
-            true
-        } else {
-            false
-        }
-    }
-
     /// Get a snapshot by ID
     pub fn get_snapshot(&self, snapshot_id: &str) -> Option<&TimeshiftSnapshot> {
         self.snapshots.get(snapshot_id)
@@ -345,15 +334,6 @@ pub fn create_timeshift_snapshot(snapshot: TimeshiftSnapshot) -> bool {
     }
 }
 
-/// Convenience function to restore a snapshot
-pub fn restore_timeshift_snapshot(snapshot_id: &str) -> bool {
-    if let Some(mut timeshift) = get_sigmatimeshift() {
-        timeshift.restore_snapshot(snapshot_id)
-    } else {
-        false
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -455,25 +435,6 @@ mod tests {
     }
 
     #[test]
-    fn test_sigmatimeshift_restore_snapshot() {
-        let mut timeshift = SigmaTimeshift::new();
-        let snapshot = TimeshiftSnapshot::new(
-            "snap1".to_string(),
-            "backup1".to_string(),
-            SnapshotLevel::Manual,
-            SnapshotType::System,
-            "Manual system backup".to_string(),
-        );
-
-        timeshift.create_snapshot(snapshot);
-        let restored = timeshift.restore_snapshot("snap1");
-        assert!(restored);
-
-        let snap = timeshift.get_snapshot("snap1").unwrap();
-        assert!(snap.is_completed());
-    }
-
-    #[test]
     fn test_sigmatimeshift_list_by_level() {
         let mut timeshift = SigmaTimeshift::new();
 
@@ -570,26 +531,5 @@ mod tests {
 
         let timeshift = get_sigmatimeshift().unwrap();
         assert_eq!(timeshift.snapshot_count(), before + 1);
-    }
-
-    #[test]
-    fn test_convenience_restore_snapshot() {
-        init_sigmatimeshift();
-
-        let snapshot = TimeshiftSnapshot::new(
-            "snap1".to_string(),
-            "backup1".to_string(),
-            SnapshotLevel::Manual,
-            SnapshotType::System,
-            "Manual system backup".to_string(),
-        );
-
-        create_timeshift_snapshot(snapshot);
-        let restored = restore_timeshift_snapshot("snap1");
-        assert!(restored);
-
-        let timeshift = get_sigmatimeshift().unwrap();
-        let snap = timeshift.get_snapshot("snap1").unwrap();
-        assert!(snap.is_completed());
     }
 }

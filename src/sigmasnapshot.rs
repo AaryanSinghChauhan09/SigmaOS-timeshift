@@ -228,18 +228,6 @@ impl SigmaSnapshot {
             .collect()
     }
 
-    /// Restore/rollback to a snapshot
-    pub fn restore_snapshot(&mut self, snapshot_id: &str) -> bool {
-        if let Some(snapshot) = self.snapshots.get_mut(snapshot_id) {
-            snapshot.set_state(SnapshotState::Restoring);
-            // After successful restore, mark active again
-            snapshot.set_state(SnapshotState::Active);
-            true
-        } else {
-            false
-        }
-    }
-
     /// Add an automated snapshot policy
     pub fn add_policy(&mut self, policy: SnapshotPolicy) {
         self.policies.insert(policy.policy_id.clone(), policy);
@@ -330,13 +318,6 @@ pub fn add_snapshot(snapshot: Snapshot) {
     if let Some(mut mgr) = get_sigmasnapshot() {
         mgr.add_snapshot(snapshot);
     }
-}
-
-/// Convenience function to restore a snapshot
-pub fn restore_snapshot(snapshot_id: &str) -> bool {
-    get_sigmasnapshot()
-        .map(|mut mgr| mgr.restore_snapshot(snapshot_id))
-        .unwrap_or(false)
 }
 
 #[cfg(test)]
@@ -430,8 +411,6 @@ mod tests {
         let inc_snaps = mgr.list_snapshots_by_type(SnapshotType::Incremental);
         assert_eq!(inc_snaps.len(), 1);
 
-        assert!(mgr.restore_snapshot("s1"));
-
         let removed = mgr.remove_snapshot("s3");
         assert!(removed.is_some());
         assert_eq!(mgr.snapshot_count(), 2);
@@ -488,6 +467,5 @@ mod tests {
         add_snapshot(snap);
 
         assert_eq!(get_sigmasnapshot().unwrap().snapshot_count(), before + 1);
-        assert!(restore_snapshot("global-snap"));
     }
 }
