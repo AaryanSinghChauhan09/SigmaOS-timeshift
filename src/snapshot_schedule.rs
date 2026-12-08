@@ -151,7 +151,10 @@ impl ScheduledSnapshotEngine {
                     snapshot_id: snap_id,
                     volume: job.target_volume.clone(),
                     timestamp: current_time,
-                    size_bytes: 1024 * 1024 * 10, // Simulated 10MB CoW snapshot metadata
+                    // CoW snapshot size is not measurable in no_std;
+                    // 0 = unmeasured (the snapshotter reports real
+                    // usage when it runs).
+                    size_bytes: 0,
                 };
 
                 job.last_run_timestamp = current_time;
