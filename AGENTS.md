@@ -29,3 +29,7 @@ cargo fmt
 - The ISO ships a bash counterpart at `usr/local/bin/sigmaos-timeshift`; keep
   behavior (snapshot create/list/restore/delete, `SIGMAOS_NONINTERACTIVE`
   bypass) consistent between the Rust component and the shipped script.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-timeshift-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
