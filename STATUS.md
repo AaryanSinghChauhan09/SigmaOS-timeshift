@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** System snapshot and restore tool using rsync-style and Btrfs snapshot modes, inspired by Linux Mint Timeshift
+- **Description:** System snapshot and restore tool using rsync-style and Btrfs snapshot modes for SigmaOS
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-timeshift` · Version `0.1.0` · Kind `snapshot` · Category `Utilities`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** Yes

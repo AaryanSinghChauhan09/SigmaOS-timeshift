@@ -1,6 +1,6 @@
 //! SigmaTimeshift - System Snapshot and Rollback
 //!
-//! Inspired by Timeshift (Linux Mint) and btrfs/ZFS snapshots, this module provides
+//! Built on rsync-style and Btrfs/ZFS snapshots, this module provides
 //! comprehensive system snapshot management with rollback capabilities, scheduling,
 //! and bootloader integration.
 
