@@ -7,7 +7,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-timeshift
-- **Description:** System snapshot and restore tool using rsync-style and Btrfs snapshot modes, inspired by Linux Mint Timeshift
+- **Description:** System snapshot and restore tool using rsync-style and Btrfs snapshot modes for SigmaOS
 - **Implementation:** Rust crate — 7 source file(s), ~2562 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
