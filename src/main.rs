@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#![forbid(unsafe_code)]
 //! SigmaOS-timeshift store CLI — Merkle-verified system-state snapshots.
 //!
 //! Companion to the shipped `sigmaos-timeshift` bash tool: this binary uses
