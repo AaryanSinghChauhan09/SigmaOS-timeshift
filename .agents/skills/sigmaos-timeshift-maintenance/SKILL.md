@@ -1,6 +1,6 @@
 ---
 name: sigmaos-timeshift-maintenance
-description: Maintain SigmaOS-timeshift (system): System snapshot and restore tool using rsync-style and Btrfs snapshot modes, inspired by Linux Mint Timeshift
+description: "Maintain SigmaOS-timeshift (system): System snapshot and restore tool using rsync-style and Btrfs snapshot modes, inspired by Linux Mint Timeshift"
 ---
 
 # SigmaOS-timeshift Maintenance & Parity Skill
