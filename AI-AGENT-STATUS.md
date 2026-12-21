@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 8 source file(s), ~2577 LOC + 1 shell script(s), ~79 LOC + shell tool(s): `sigmaos-timeshift`
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs(readme): document Merkle snapshot engine + real CLI (2026-12-20)
-- **Working tree:** clean
+- **Last commit:** docs(status): add generated What's-next block (maturity + milestone) (2026-12-21)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
@@ -22,6 +22,15 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** system-snapshots, timeshift-engine, snapshot-retention
 - **Depends on:** —
+
+## What's next
+
+- **Declared maturity:** `Implemented`
+- **Next milestone:** Hardware and runtime integration
+- **Test evidence:** Compiles and passes AAA unit tests
+- Declared next milestone: Hardware and runtime integration
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## AI agent rules for future development
 
