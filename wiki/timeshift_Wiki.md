@@ -4,7 +4,7 @@ System snapshot and restore tool using rsync-style and Btrfs snapshot modes for 
 
 ## Component contract
 
-- **Provides:** system-snapshots, timeshift-engine, snapshot-retention
+- **Provides:** `system-snapshots`, `timeshift-engine`, `snapshot-retention`
 - **Maturity:** Implemented
 - **Language:** rust
 
