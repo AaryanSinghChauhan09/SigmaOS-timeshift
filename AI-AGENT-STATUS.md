@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-timeshift
 - **Description:** System snapshot and restore tool using rsync-style and Btrfs snapshot modes for SigmaOS
-- **Implementation:** Rust crate — 7 source file(s), ~2564 LOC
+- **Implementation:** Rust crate — 7 source file(s), ~2564 LOC + shell tool(s): `sigmaos-timeshift`
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
+- **Last commit:** docs(readme): document Merkle snapshot engine + real CLI (2026-12-20)
 - **Working tree:** clean
 
 ## Connection status
