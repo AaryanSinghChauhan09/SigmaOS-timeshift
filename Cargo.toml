@@ -3,7 +3,7 @@ name = "sigmaos_timeshift"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS timeshift component inspired by Linux Mint / SigmaOS / Arch Linux."
+description = "System snapshot and restore tool using rsync-style and Btrfs snapshot modes for SigmaOS"
 
 [lib]
 name = "sigmaos_timeshift"
