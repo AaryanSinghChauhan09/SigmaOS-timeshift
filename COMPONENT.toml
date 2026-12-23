@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "System snapshot and restore tool using rsync-style and Btrfs snapshot modes for SigmaOS"
+license = "GPL-3.0-or-later"
 upstream = ["https://github.com/linuxmint/timeshift"]
 
 [contract]
