@@ -74,7 +74,7 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Depends: libc6
-Description: SigmaOS-timeshift
+Description: System snapshot and restore tool (rsync + Btrfs modes)
  SigmaOS-timeshift — SigmaOS system snapshot and rollback component.
 CTL
 
