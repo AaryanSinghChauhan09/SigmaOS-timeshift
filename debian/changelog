@@ -1,0 +1,5 @@
+sigmaos-timeshift (0.1.0-1) UNRELEASED; urgency=medium
+
+  * Initial Debian packaging for the SigmaOS SigmaOS-timeshift component.
+
+ -- SigmaOS Contributors <sigmaos@users.noreply.github.com>  Tue, 30 Dec 2025 00:00:00 +0000
