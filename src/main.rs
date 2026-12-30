@@ -54,6 +54,18 @@ fn main() {
     if args.is_empty() {
         usage();
     }
+    match args[0].as_str() {
+        "-h" | "--help" | "help" => {
+            println!("Usage: sigmaos_timeshift <command> [args]");
+            println!("Commands: create list restore delete info");
+            return;
+        }
+        "-V" | "--version" => {
+            println!("sigmaos-timeshift {}", env!("CARGO_PKG_VERSION"));
+            return;
+        }
+        _ => {}
+    }
     let mut mgr = manager();
 
     match args[0].as_str() {
