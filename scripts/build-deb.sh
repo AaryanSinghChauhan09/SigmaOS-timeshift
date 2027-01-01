@@ -61,10 +61,13 @@ cargo build --locked --profile "$PROFILE"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "${STAGE}/DEBIAN" \
+         "${STAGE}/etc/apt/apt.conf.d" \
          "${STAGE}/usr/bin" \
          "${STAGE}/usr/share/doc/sigmaos-timeshift"
 install -m 755 "target/${TARGET_SUBDIR}${PROFILE}/sigmaos_timeshift" \
         "${STAGE}/usr/bin/sigmaos-timeshift"
+install -m 644 scripts/90sigmaos-timeshift \
+        "${STAGE}/etc/apt/apt.conf.d/90sigmaos-timeshift"
 install -m 644 debian/copyright \
         "${STAGE}/usr/share/doc/sigmaos-timeshift/copyright"
 
@@ -83,6 +86,10 @@ for f in "${STAGE}"/usr/bin/* "${STAGE}"/usr/sbin/* "${STAGE}"/usr/lib/*; do
         "${STRIP}" --strip-unneeded "$f"
     fi
 done
+
+cat > "${STAGE}/DEBIAN/conffiles" <<'CONF'
+/etc/apt/apt.conf.d/90sigmaos-timeshift
+CONF
 
 cat > "${STAGE}/DEBIAN/control" <<CTL
 Package: sigmaos-timeshift
