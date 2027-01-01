@@ -1,0 +1,5 @@
+// SigmaOS APT pre-upgrade snapshot hook.
+// Set SIGMAOS_TIMESHIFT_SKIP=1 to bypass during automated image builds.
+DPkg::Pre-Invoke {
+    "if [ -x /usr/bin/sigmaos-timeshift ] && [ -z \"${SIGMAOS_TIMESHIFT_SKIP:-}\" ]; then /usr/bin/sigmaos-timeshift pre-upgrade --keep 5 || true; fi";
+};

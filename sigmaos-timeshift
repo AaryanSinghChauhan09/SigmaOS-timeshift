@@ -2,17 +2,16 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # sigmaos-timeshift - System restore and snapshot management
 #
-# Inspired by Arch Linux timeshift and Omarchy snapshot tools
-#
 # Usage: sigmaos-timeshift <command> [options]
 #
 # Commands:
-#   create      Create a new system snapshot
-#   list [--json]  List available snapshots (JSON for scripting)
-#   restore     Restore system to a snapshot
-#   delete      Delete a snapshot
-#   info        Show snapshot information
-#   config      Configure snapshot settings
+#   create        Create a new system snapshot
+#   pre-upgrade   Create a pre-upgrade snapshot and prune old snapshots
+#   list [--json] List available snapshots (JSON for scripting)
+#   restore       Restore system to a snapshot
+#   delete        Delete a snapshot
+#   info          Show snapshot information
+#   config        Configure snapshot settings
 
 set -euo pipefail
 
@@ -57,23 +56,24 @@ sigmaos-timeshift — System restore and snapshot management
 Usage: sigmaos-timeshift <command> [options]
 
 Commands:
-  create      Create a new system snapshot
-  list [--json]  List available snapshots (JSON for scripting)
-  restore     Restore system to a snapshot
-  delete      Delete a snapshot
-  info        Show snapshot information
-  config      Configure snapshot settings
-  help        Show this help
+  create        Create a new system snapshot
+  pre-upgrade   Create a pre-upgrade snapshot and prune old snapshots
+  list [--json] List available snapshots (JSON for scripting)
+  restore       Restore system to a snapshot
+  delete        Delete a snapshot
+  info          Show snapshot information
+  config        Configure snapshot settings
+  help          Show this help
 
 Examples:
   sigmaos-timeshift create
+  sigmaos-timeshift pre-upgrade --keep 5
   sigmaos-timeshift list
   sigmaos-timeshift restore 2024-01-15_10-30-00
   sigmaos-timeshift delete 2024-01-15_10-30-00
   sigmaos-timeshift config --schedule weekly
 
-This tool manages system snapshots for rollback and recovery,
-similar to Arch's timeshift.
+This tool manages SigmaOS system snapshots for rollback and recovery.
 EOF
 }
 
@@ -118,22 +118,35 @@ backup_dir() {
     while IFS= read -r pat; do
         [[ -n "$pat" ]] && excludes+=(--exclude "$pat")
     done < <(cfg_get exclude_patterns "" | jq -r '.[]?' 2>/dev/null || true)
+    local -a runner=()
+    if [[ $EUID -ne 0 ]] && { [[ ! -r "$src" ]] || [[ ! -w "$dest" ]]; }; then
+        runner=(sudo)
+    fi
     if command -v rsync >/dev/null 2>&1; then
-        sudo rsync -a "${excludes[@]}" "$src/" "$dest/" 2>/dev/null \
+        "${runner[@]}" rsync -a "${excludes[@]}" "$src/" "$dest/" 2>/dev/null \
             || warn "  rsync failed for $src (continuing)"
     else
         # cp fallback: no exclude support, copy whole tree
-        sudo cp -a "$src/." "$dest/" 2>/dev/null \
+        "${runner[@]}" cp -a "$src/." "$dest/" 2>/dev/null \
             || warn "  copy failed for $src (continuing)"
     fi
 }
 
 # Directories backed up by `create` (relative to /).
 snapshot_sources() {
-    # Always: /etc, /boot, pacman local DB (package state for restore).
+    if [[ -n "${SIGMAOS_SNAPSHOT_PATHS:-}" ]]; then
+        local p
+        IFS=':' read -r -a _paths <<< "$SIGMAOS_SNAPSHOT_PATHS"
+        for p in "${_paths[@]}"; do
+            [[ -n "$p" ]] && echo "$p"
+        done
+        return 0
+    fi
+    # Always: /etc, /boot, and active package DBs (Debian dpkg/apt + Arch pacman).
     echo "/etc"
     echo "/boot"
-    echo "/var/lib/pacman/local"
+    [[ -d /var/lib/dpkg ]] && echo "/var/lib/dpkg"
+    [[ -d /var/lib/pacman/local ]] && echo "/var/lib/pacman/local"
     # Optionally user home.
     if [[ "$(cfg_get include_home false)" == "true" ]]; then
         echo "$HOME"
@@ -405,14 +418,53 @@ cmd_config() {
     fi
 }
 
+# Create a pre-upgrade snapshot and prune older snapshots beyond --keep N.
+cmd_pre_upgrade() {
+    local dry_run=0 keep="${SIGMAOS_TIMESHIFT_KEEP:-5}"
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --dry-run) dry_run=1; shift ;;
+            --keep)
+                [[ $# -ge 2 ]] || { err "--keep requires an integer"; exit 2; }
+                keep="$2"; shift 2 ;;
+            *) err "Unknown option for pre-upgrade: $1"; exit 2 ;;
+        esac
+    done
+    if ! [[ "$keep" =~ ^[0-9]+$ ]] || [[ "$keep" -lt 1 ]]; then
+        err "Invalid --keep value: $keep (must be >= 1)"
+        exit 2
+    fi
+    if [[ "${SIGMAOS_TIMESHIFT_SKIP:-0}" == "1" ]]; then
+        info "SIGMAOS_TIMESHIFT_SKIP=1 — skipping pre-upgrade snapshot"
+        return 0
+    fi
+    if (( dry_run )); then
+        info "[dry-run] Would create pre-upgrade snapshot in $SNAPSHOT_DIR and retain newest $keep"
+        return 0
+    fi
+    cmd_create "pre-upgrade"
+    local -a snaps=()
+    while IFS= read -r s; do
+        snaps+=("$s")
+    done < <(ls -1dt "$SNAPSHOT_DIR"/snapshot_* 2>/dev/null || true)
+    if [[ "${#snaps[@]}" -gt "$keep" ]]; then
+        local idx
+        for (( idx=keep; idx<${#snaps[@]}; idx++ )); do
+            rm -rf "${snaps[$idx]}"
+            info "Pruned old snapshot: $(basename "${snaps[$idx]}")"
+        done
+    fi
+}
+
 # Main
 case "${1:-help}" in
-    create)   shift; cmd_create "$@" ;;
-    list)     shift; cmd_list "$@" ;;
-    restore)  shift; cmd_restore "$@" ;;
-    delete)   shift; cmd_delete "$@" ;;
-    info)     shift; cmd_info "$@" ;;
-    config)   cmd_config ;;
+    create)      shift; cmd_create "$@" ;;
+    pre-upgrade) shift; cmd_pre_upgrade "$@" ;;
+    list)        shift; cmd_list "$@" ;;
+    restore)     shift; cmd_restore "$@" ;;
+    delete)      shift; cmd_delete "$@" ;;
+    info)        shift; cmd_info "$@" ;;
+    config)      cmd_config ;;
     help|--help|-h) usage ;;
     *) echo "Unknown command: $1" >&2; usage; exit 1 ;;
 esac
