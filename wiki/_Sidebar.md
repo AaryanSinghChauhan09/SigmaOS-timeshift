@@ -1,6 +1,7 @@
 ## SigmaOS-timeshift
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-timeshift — Development Plan
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-timeshift — Regression Matrix
 - [SIGMAOS-TIMESHIFT_Wiki](SIGMAOS-TIMESHIFT_Wiki.md) — SigmaOS-SigmaOS-timeshift Component Wiki
 - [timeshift_Wiki](timeshift_Wiki.md) — SigmaOS-timeshift Component Wiki
